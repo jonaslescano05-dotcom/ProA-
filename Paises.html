@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Interactivo: Descubre Nueva Zelanda, Panamá, Portugal y R.D. del Congo</title>
+    <style>
+        :root {
+            --bg-main: #0B0F19;
+            --bg-panel: #131A2C;
+            --bg-item: #1E2942;
+            --primary: #3B82F6;
+            --primary-glow: rgba(59, 130, 246, 0.35);
+            --secondary: #EF4444;
+            --secondary-glow: rgba(239, 68, 68, 0.3);
+            --accent: #10B981;
+            --text-title: #FFFFFF;
+            --text-body: #94A3B8;
+            --text-highlight: #F1F5F9;
+            --border-subtle: #24324F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-body);
+            line-height: 1.7;
+            padding-bottom: 60px;
+        }
+
+        header {
+            position: relative;
+            background: linear-gradient(135deg, #090D16 0%, #151F38 100%);
+            text-align: center;
+            padding: 80px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary-glow) 0%, transparent 60%);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        header .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #FFFFFF, #93C5FD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            color: var(--text-body);
+            max-width: 750px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 50px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 40px;
+        }
+
+        .menu-panel {
+            background: var(--bg-panel);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            height: fit-content;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .menu-panel h3 {
+            margin-bottom: 24px;
+            color: var(--text-title);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .menu-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            background-color: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-body);
+        }
+
+        .menu-btn:hover {
+            background-color: var(--bg-item);
+            color: var(--text-title);
+            border-color: var(--border-subtle);
+            transform: translateX(4px);
+        }
+
+        .menu-btn.active {
+            background: linear-gradient(135deg, var(--primary), #1D4ED8);
+            color: #ffffff;
+            border-color: #60A5FA;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .content-panel {
+            background: var(--bg-panel);
+            padding: 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            min-height: 600px;
+        }
+
+        .content-section {
+            display: none;
+            animation: slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section h2 {
+            color: var(--text-title);
+            margin-bottom: 35px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 14px;
+            box-shadow: 0 4px 10px -10px var(--secondary-glow);
+        }
+
+        .info-block {
+            margin-bottom: 30px;
+            background: var(--bg-item);
+            padding: 26px 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.01);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .info-block:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+            border-left-color: #60A5FA;
+        }
+
+        .info-block h4 {
+            color: var(--text-highlight);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .info-block p {
+            color: var(--text-body);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 480px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @media (max-width: 950px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            header h1 { font-size: 2.2rem; }
+            .content-panel { padding: 30px; }
+            .map-container { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Explorador Global: 4 Naciones</h1>
+            <p>Descubre la cultura, naturaleza, historia y geografía de Nueva Zelanda, Panamá, Portugal y R.D. del Congo</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="menu-panel">
+            <h3>Seleccionar País</h3>
+            <button class="menu-btn active" onclick="showSection('nueva-zelanda')">🇳🇿 Nueva Zelanda</button>
+            <button class="menu-btn" onclick="showSection('panama')">🇵🇦 Panamá</button>
+            <button class="menu-btn" onclick="showSection('portugal')">🇵🇹 Portugal</button>
+            <button class="menu-btn" onclick="showSection('rd-congo')">🇨🇩 R.D. del Congo</button>
+        </nav>
+
+        <main class="content-panel">
+
+            <section id="nueva-zelanda" class="content-section active">
+                <h2>🇳🇿 Aotearoa — Nueva Zelanda</h2>
+
+                <div class="info-block">
+                    <h4>🗿 Cultura y Tradiciones Maoríes</h4>
+                    <p>Los maoríes son los habitantes indígenas de Nueva Zelanda, llegados desde la Polinesia oriental entre los años 1250 y 1300 d.C. Su cultura se basa en el respeto por la naturaleza, la espiritualidad y el linaje ancestral (Whakapapa). Destacan el **Haka** (demostración de orgullo y fuerza), el saludo **Hongi** (presionando narices y frentes) y el arte del tatuaje **Tā Moko**.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏉 Deportes y Aventura Extrema</h4>
+                    <p>El rugby es casi una religión y los **All Blacks** son famosos mundialmente por ejecutar el Haka antes de cada partido. Además, Queenstown es conocida como la capital mundial de la aventura, siendo el lugar de nacimiento del Bungee Jumping comercial y centro de deportes extremos como paracaidismo y jetboating.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌋 Paisajes Naturales Espectaculares</h4>
+                    <p>Cuenta con fiordos imponentes como **Milford Sound** (considerado la octava maravilla del mundo), la intensa actividad geotérmica con géiseres y piscinas de lodo en Rotorua, y paisajes icónicos que sirvieron de escenario real para recrear la Tierra Media en *El Señor de los Anillos*.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌿 Flora y Fauna Exclusiva</h4>
+                    <p>El **Kiwi** es un ave nocturna endémica sin alas y el símbolo nacional por excelencia. También habitan el Kea (el único loro alpino del mundo) y destaca el *Silver Fern* (helecho plateado), cuyas hojas sirven de guía nocturna tradicional.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🍲 Gastronomía Típica Neozelandesa</h4>
+                    <p>El **Hāngi** es el método tradicional maorí de cocción al vapor bajo tierra con piedras ardientes. En postres destaca la **Pavlova** (merengue con frutas frescas) junto a mariscos como los mejillones de labios verdes y los reconocidos vinos Sauvignon Blanc de Marlborough.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>📜 Historia y Geografía Básica</h4>
+                    <p>Está integrada por dos islas principales: la Isla Norte (Te Ika-a-Māui), de origen volcánico y más poblada, y la Isla Sur (Te Waipounamu), con los Alpes del Sur. Su documento fundador es el **Tratado de Waitangi**, firmado en 1840 entre la Corona Británica y líderes maoríes.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏙️ Ciudades Principales</h4>
+                    <p>**Auckland**: La zona metropolitana más grande, conocida como la "Ciudad de las Velas" y rodeada de volcanes extintos. **Wellington**: La capital más ventosa del mundo y centro creativo/cinematográfico. **Christchurch**: La "Ciudad Jardín", principal urbe de la Isla Sur.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>💵 Economía y Moneda</h4>
+                    <p>La moneda es el **Dólar Neozelandés (NZD)** o "Kiwi Dollar", confeccionado en polímero plástico. La economía destaca por la producción láctea, carne de cordero, agricultura, vino, turismo de naturaleza y producción cinematográfica.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>✨ Curiosidades Únicas</h4>
+                    <p>En Nueva Zelanda **no existen serpientes nativas ni terrestres**. Posee una colina con el nombre maorí de 85 letras (el más largo del mundo en el Guinness) y en 1893 se convirtió en el primer país del mundo en otorgar el voto a las mujeres.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🗺️ Mapa Interactivo de Nueva Zelanda</h4>
+                    <p>Explora la geografía de Aotearoa, localizando sus islas Norte y Sur, ciudades principales y parques nacionales.</p>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=New%20Zealand&t=&z=5&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panama" class="content-section">
+                <h2>🇵🇦 Panamá — Puente del Mundo, Corazón del Universo</h2>
+
+                <div class="info-block">
+                    <h4>🗿 Cultura y Tradiciones</h4>
+                    <p>La cultura panameña es un crisol de etnias que combina influencias indígenas, españolas y afrodescendientes. Su traje típico, la **Pollera**, es considerado una joya artesanal confeccionada a mano. Destacan tradiciones como el baile del Tamborito y festivales folclóricos en la península de Azuero.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏉 Deportes y Aventura</h4>
+                    <p>El béisbol es el deporte rey tradicional en Panamá, habiendo producido leyendas de las Grandes Ligas como Mariano Rivera. El fútbol ha ganado enorme popularidad tras su histórica clasificación al Mundial 2018. Para los amantes de la aventura, Panamá ofrece surf de clase mundial en Santa Catalina y senderismo en las laderas del Volcán Barú.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌋 Paisajes Naturales</h4>
+                    <p>Desde el archipiélago de San Blas (Guna Yala) con sus aguas turquesas y cayos vírgenes, hasta las frondosas montañas de Boquete. Panamá posee una geografía única donde es posible ver el amanecer sobre el océano Atlántico y el atardecer sobre el Pacífico desde la cima del Volcán Barú el mismo día.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌿 Flora y Fauna</h4>
+                    <p>Panamá alberga una biodiversidad asombrosa gracias a su puente biológico natural. Es hogar de la majestuosa **Águila Harpía** (su ave nacional) y de la diminuta rana dorada. En sus selvas habitan perezosos, jaguares y más de 900 especies de aves registradas.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🍲 Gastronomía Típica</h4>
+                    <p>Destaca el **Sancocho**, una sopa tradicional de gallina dura con ñame y culantro. Otros platillos icónicos incluyen el ceviche de corvina, los patacones (plátano verde frito) y la carimañola de yuca frita rellena de carne picada.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>📜 Historia y Geografía</h4>
+                    <p>Separado de Colombia en 1903, Panamá es una franja de tierra estratégica que une Norteamérica con Sudamérica. Su historia cambió drásticamente con la construcción del Canal de Panamá, una de las obras de ingeniería más impresionantes de la humanidad abierta en 1914.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏙️ Ciudades Principales</h4>
+                    <p>**Ciudad de Panamá**: Una metrópoli moderna caracterizada por sus imponentes rascacielos frente al mar, contrastada con el histórico Casco Viejo colonial. Otras ciudades destacadas son **Colón**, centro comercial de la zona libre, y **David**, centro agroindustrial del oeste.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>💵 Economía y Moneda</h4>
+                    <p>Su moneda oficial es el **Balboa**, aunque cotiza en paridad 1:1 con el **Dólar estadounidense**, que circula libremente. Su economía es altamente de servicios, impulsada por los peajes del Canal de Panamá, el centro bancario internacional y la Zona Libre de Colón.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>✨ Curiosidades Únicas</h4>
+                    <p>Es el único lugar del mundo donde se puede ver salir el Sol por el Pacífico y ponerse por el Atlántico debido a la curvatura de su istmo. Además, el Canal de Panamá genera ingresos multimillonarios al mover cerca del 6% del comercio marítimo mundial.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🗺️ Mapa Interactivo de Panamá</h4>
+                    <p>Navega por la ubicación geográfica estratégica de Panamá, su istmo, el Canal de Panamá y sus dos costas oceánicas.</p>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Panama&t=&z=7&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section id="portugal" class="content-section">
+                <h2>🇵🇹 Portugal — Historia, Océano y Tradición</h2>
+
+                <div class="info-block">
+                    <h4>🗿 Cultura y Tradiciones</h4>
+                    <p>La cultura portuguesa está marcada por su rica herencia marítima y el sentimiento de *saudade* (melancolía). El **Fado**, género musical tradicional declarado Patrimonio de la Humanidad, expresa esta emoción acompañado de guitarras portuguesas. Destaca también la tradición del azulejo pintado a mano en las fachadas de sus edificios.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏉 Deportes y Aventura</h4>
+                    <p>El fútbol es una pasión nacional, cuna de astros globales como Cristiano Ronaldo y Eusebio. En aventura marítima, Portugal es la meca europea del surf; la ola gigante de **Nazaré** ostenta el récord mundial de la ola más grande jamás surfeada.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌋 Paisajes Naturales</h4>
+                    <p>Ofrece una diversidad impresionante: desde los acantilados dorados y playas del Algarve en el sur, hasta los viñedos escalonados del Valle del Duero y los paisajes volcánicos de los archipiélagos atlánticos de las islas Azores y Madeira.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌿 Flora y Fauna</h4>
+                    <p>Portugal es el principal productor mundial de **corcho**, proveniente del alcornoque (*Quercus suber*). En fauna, destacan especies como el lince ibérico en peligro de extinción, el lobo ibérico y una gran variedad de vida marina frente a sus costas.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🍲 Gastronomía Típica</h4>
+                    <p>El bacalao (*Bacalhau*) es el ingrediente estrella, con famosas recetas tradicionales como *Bacalhau à Brás*. En repostería destacan los mundiales **Pastéis de Belém** (tartaletas de crema horneada) y el famoso vino fortificado de Oporto.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>📜 Historia y Geografía</h4>
+                    <p>Fundado en 1139, Portugal es una de las naciones-estado más antiguas de Europa. Durante la *Era de los Descubrimientos* (siglos XV y XVI), marineros portugueses como Vasco da Gama y Fernando de Magallanes trazaron nuevas rutas marítimas globales.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏙️ Ciudades Principales</h4>
+                    <p>**Lisboa**: La deslumbrante capital construida sobre siete colinas con sus tranvías amarillos. **Oporto**: Famosa por sus puentes de hierro, bodegas de vino y barrio histórico de Ribeira. **Coímbra**: Conocida por su histórica universidad, una de las más antiguas de Europa.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>💵 Economía y Moneda</h4>
+                    <p>Como miembro de la Unión Europea, su moneda oficial es el **Euro (€)**. La economía se basa fuertemente en el turismo, la industria manufacturera, las energías renovables y la exportación de corcho, vino y calzado.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>✨ Curiosidades Únicas</h4>
+                    <p>La librería *Lello* en Oporto es considerada una de las más bellas del mundo. Además, Portugal alberga el punto más occidental de la Europa continental: el emblemático **Cabo da Roca**.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🗺️ Mapa Interactivo de Portugal</h4>
+                    <p>Explora la península Ibérica, las costas atlánticas portuguesas y sus principales ciudades como Lisboa u Oporto.</p>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Portugal&t=&z=6&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rd-congo" class="content-section">
+                <h2>🇨🇩 República Democrática del Congo — El Corazón de África</h2>
+
+                <div class="info-block">
+                    <h4>🗿 Cultura y Tradiciones</h4>
+                    <p>Con más de 200 grupos étnicos, el país posee una riqueza cultural fascinante. Destaca la música **Rumba Congoleña** (Patrimonio Cultural Inmaterial de la Humanidad) y el movimiento urbano de los *Sapeurs* (La Sape), hombres y mujeres que visten trajes de alta costura extravagantes en medio de calles humildes como una forma de arte y protesta social.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏉 Deportes y Aventura</h4>
+                    <p>El fútbol es el deporte con mayor seguimiento popular. Para aventureros extremos, la R.D. del Congo ofrece expediciones al volcán **Nyiragongo** para contemplar uno de los lagos de lava activos más grandes del planeta y trekking de montaña en los montes Virunga.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌋 Paisajes Naturales</h4>
+                    <p>Domina el río Congo, el segundo más causaloso del mundo. El país alberga la **Selva de la Cuenca del Congo**, el segundo pulmón verde más grande de la Tierra después de la Amazonía, además de impresionantes cadenas volcánicas e imponentes cataratas.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🌿 Flora y Fauna</h4>
+                    <p>Es uno de los santuarios biológicos más importantes del mundo. Es el único hábitat del **Okapi** (un pariente de la jirafa con rayas de cebra) y del **Bonobo**. También es hogar del amenazado Gorila de Montaña en el Parque Nacional Virunga.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🍲 Gastronomía Típica</h4>
+                    <p>Destaca el **Moambe**, un guiso preparado con salsa de pulpa de fruto de palma, pollo y especias, servido habitualmente con fufu (pasta de yuca o plátano) o arroz. El consumo de pescado de agua dulce del río Congo es muy popular.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>📜 Historia y Geografía</h4>
+                    <p>Ubicada en el centro de África, sufrió un duro periodo colonial bajo el dominio belga antes de independizarse en 1960. Es el segundo país más extenso de África y cuenta con una vasta reserva de recursos naturales.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🏙️ Ciudades Principales</h4>
+                    <p>**Kinshasa**: Una megaurbe vibrante y la ciudad francófona más poblada del mundo. **Goma**: Ciudad estratégica junto al lago Kivu. **Lubumbashi**: El principal centro minero e industrial del sur del país.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>💵 Economía y Moneda</h4>
+                    <p>Su moneda es el **Franco Congoleño (CDF)**. Posee yacimientos minerales multimillonarios de cobalto, coltan, cobre y diamantes, fundamentales para las tecnologías globales modernas (baterías y teléfonos móviles).</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>✨ Curiosidades Únicas</h4>
+                    <p>Las ciudades vecinas de Kinshasa (R.D. Congo) y Brazzaville (República del Congo) son las dos capitales nacionales más cercanas del mundo que no se conectan por tierra, separadas únicamente por el ancho río Congo.</p>
+                </div>
+
+                <div class="info-block">
+                    <h4>🗺️ Mapa Interactivo de la R.D. del Congo</h4>
+                    <p>Explora la inmensa geografía centroafricana, la cuenca del río Congo y la ubicación de Kinshasa.</p>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Democratic%20Republic%20of%20the%20Congo&t=&z=5&ie=UTF8&iwloc=&output=embed" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            const activeSection = document.getElementById(sectionId);
+            if(activeSection) {
+                activeSection.classList.add('active');
+            }
+
+            const clickedButton = document.querySelector(`button[onclick="showSection('${sectionId}')"]`);
+            if(clickedButton) {
+                clickedButton.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
